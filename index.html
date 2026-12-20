@@ -7,7 +7,7 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f4c81;       /* Classic Royal Blue */
+      --primary: #0f4c81;
       --primary-light: #1e6bb8;
       --accent: #0284c7;
       --bg-page: #f8fafc;
@@ -18,11 +18,7 @@
       --blue-soft: #eff6ff;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -37,7 +33,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -55,6 +51,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .brand-logo {
@@ -64,8 +61,12 @@
       letter-spacing: -0.5px;
     }
 
-    .brand-logo span {
-      color: var(--accent);
+    .brand-logo span { color: var(--accent); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .status-pill {
@@ -78,6 +79,32 @@
       border: 1px solid #bfdbfe;
     }
 
+    /* TOMBOL GANTI BAHASA */
+    .lang-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
     .nav-tabs {
       display: flex;
       gap: 6px;
@@ -86,9 +113,7 @@
       scrollbar-width: none;
     }
 
-    .nav-tabs::-webkit-scrollbar {
-      display: none;
-    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       background: transparent;
@@ -104,10 +129,7 @@
       transition: all 0.2s ease;
     }
 
-    .tab-btn:hover {
-      background: var(--blue-soft);
-      color: var(--primary);
-    }
+    .tab-btn:hover { background: var(--blue-soft); color: var(--primary); }
 
     .tab-btn.active {
       background: var(--primary);
@@ -147,10 +169,7 @@
       flex-shrink: 0;
     }
 
-    .hero-text {
-      flex: 1;
-      min-width: 260px;
-    }
+    .hero-text { flex: 1; min-width: 260px; }
 
     .hero-tag {
       display: inline-block;
@@ -188,18 +207,14 @@
       animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .section-panel.active {
-      display: block;
-    }
+    .section-panel.active { display: block; }
 
     @keyframes slideUp {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .section-header {
-      margin-bottom: 20px;
-    }
+    .section-header { margin-bottom: 20px; }
 
     .section-header h2 {
       font-size: 20px;
@@ -252,7 +267,7 @@
       margin-top: 4px;
     }
 
-    /* TIMELINE PENDIDIKAN */
+    /* TIMELINE */
     .timeline-item {
       position: relative;
       padding-left: 20px;
@@ -260,9 +275,7 @@
       margin-bottom: 18px;
     }
 
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
+    .timeline-item:last-child { margin-bottom: 0; }
 
     .timeline-item::before {
       content: '';
@@ -275,23 +288,9 @@
       background: var(--primary);
     }
 
-    .timeline-title {
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--text-main);
-    }
-
-    .timeline-sub {
-      font-size: 13px;
-      color: var(--primary-light);
-      font-weight: 600;
-    }
-
-    .timeline-date {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .timeline-title { font-weight: 700; font-size: 15px; color: var(--text-main); }
+    .timeline-sub { font-size: 13px; color: var(--primary-light); font-weight: 600; }
+    .timeline-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     /* GRID 2 KOLOM */
     .grid-2 {
@@ -319,30 +318,17 @@
       margin-bottom: 12px;
     }
 
-    .matkul-list {
-      list-style: none;
-    }
+    .matkul-list { list-style: none; }
 
     .matkul-list li {
       padding: 10px 0;
       border-bottom: 1px dashed var(--border);
     }
 
-    .matkul-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .matkul-list li:last-child { border-bottom: none; padding-bottom: 0; }
 
-    .matkul-name {
-      font-weight: 700;
-      font-size: 13.5px;
-      color: var(--text-main);
-    }
-
-    .dosen-name {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .matkul-name { font-weight: 700; font-size: 13.5px; color: var(--text-main); }
+    .dosen-name { font-size: 12px; color: var(--text-muted); }
 
     /* SKILL CARDS */
     .skill-card {
@@ -353,28 +339,10 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .skill-card:hover {
-      transform: translateY(-2px);
-      border-color: #93c5fd;
-    }
-
-    .skill-icon {
-      font-size: 20px;
-      margin-bottom: 8px;
-      display: inline-block;
-    }
-
-    .skill-title {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .skill-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
+    .skill-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .skill-icon { font-size: 20px; margin-bottom: 8px; display: inline-block; }
+    .skill-title { font-weight: 700; font-size: 14.5px; color: var(--primary); margin-bottom: 4px; }
+    .skill-desc { font-size: 12.5px; color: var(--text-muted); }
 
     /* BUTTONS */
     .btn-primary {
@@ -392,10 +360,7 @@
       margin-top: 12px;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); }
 
     .btn-outline {
       display: inline-flex;
@@ -412,9 +377,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-outline:hover {
-      background: var(--blue-soft);
-    }
+    .btn-outline:hover { background: var(--blue-soft); }
 
     /* SERTIFIKAT GRID */
     .cert-grid {
@@ -448,27 +411,10 @@
       justify-content: space-between;
     }
 
-    .cert-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
+    .cert-title { font-weight: 700; font-size: 14px; color: var(--text-main); margin-bottom: 4px; }
+    .cert-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .cert-link { font-size: 12.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
 
-    .cert-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .cert-link {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    /* FOOTER */
     footer {
       text-align: center;
       padding: 24px 16px;
@@ -486,18 +432,25 @@
     <div class="nav-container">
       <div class="brand-row">
         <div class="brand-logo">TRI<span>.YULIYANI</span></div>
-        <div class="status-pill">MNC University • Sem. 1</div>
+        <div class="header-actions">
+          <div class="status-pill">MNC University • Sem. 1</div>
+          <!-- TOMBOL PILIH BAHASA -->
+          <div class="lang-switch">
+            <button class="lang-btn active" id="btn-id" onclick="ubahBahasa('id')">🇮🇩 ID</button>
+            <button class="lang-btn" id="btn-en" onclick="ubahBahasa('en')">🇬🇧 EN</button>
+          </div>
+        </div>
       </div>
       <nav class="nav-tabs">
-        <button class="tab-btn active" onclick="bukaMenu('tentang', this)">Tentang Saya</button>
-        <button class="tab-btn" onclick="bukaMenu('matkul', this)">Mata Kuliah & Tugas</button>
-        <button class="tab-btn" onclick="bukaMenu('projek', this)">Projek & Konten</button>
-        <button class="tab-btn" onclick="bukaMenu('kegiatan', this)">Kegiatan Kampus</button>
-        <button class="tab-btn" onclick="bukaMenu('keahlian', this)">Keahlian</button>
-        <button class="tab-btn" onclick="bukaMenu('galeri', this)">Galeri</button>
-        <button class="tab-btn" onclick="bukaMenu('sertifikat', this)">Sertifikat</button>
-        <button class="tab-btn" onclick="bukaMenu('cv', this)">Curriculum Vitae</button>
-        <button class="tab-btn" onclick="bukaMenu('kontak', this)">Kontak</button>
+        <button class="tab-btn active" data-i18n="nav_about" onclick="bukaMenu('tentang', this)">Tentang Saya</button>
+        <button class="tab-btn" data-i18n="nav_courses" onclick="bukaMenu('matkul', this)">Mata Kuliah & Tugas</button>
+        <button class="tab-btn" data-i18n="nav_projects" onclick="bukaMenu('projek', this)">Projek & Konten</button>
+        <button class="tab-btn" data-i18n="nav_activities" onclick="bukaMenu('kegiatan', this)">Kegiatan Kampus</button>
+        <button class="tab-btn" data-i18n="nav_skills" onclick="bukaMenu('keahlian', this)">Keahlian</button>
+        <button class="tab-btn" data-i18n="nav_gallery" onclick="bukaMenu('galeri', this)">Galeri</button>
+        <button class="tab-btn" data-i18n="nav_certs" onclick="bukaMenu('sertifikat', this)">Sertifikat</button>
+        <button class="tab-btn" data-i18n="nav_cv" onclick="bukaMenu('cv', this)">Curriculum Vitae</button>
+        <button class="tab-btn" data-i18n="nav_contact" onclick="bukaMenu('kontak', this)">Kontak</button>
       </nav>
     </div>
   </div>
@@ -507,9 +460,9 @@
     <div class="hero-inner">
       <div class="avatar-box">TY</div>
       <div class="hero-text">
-        <div class="hero-tag">Portofolio Akademik & Profesional</div>
-        <h1>Halo, saya Tri Yuliyani.</h1>
-        <p>Mahasiswa Program Studi Manajemen (Kelas Excellent) di MNC University. Berfokus pada pengembangan wawasan bisnis, literasi digital, komunikasi efektif, serta dokumentasi karya akademik selama perkuliahan.</p>
+        <div class="hero-tag" data-i18n="hero_tag">Portofolio Akademik & Profesional</div>
+        <h1 data-i18n="hero_title">Halo, saya Tri Yuliyani.</h1>
+        <p data-i18n="hero_desc">Mahasiswa Program Studi Manajemen (Kelas Excellent) di MNC University. Berfokus pada pengembangan wawasan bisnis, literasi digital, komunikasi efektif, serta dokumentasi karya akademik selama perkuliahan.</p>
       </div>
     </div>
   </header>
@@ -520,45 +473,45 @@
     <!-- 1. TENTANG SAYA -->
     <section id="tentang" class="section-panel active">
       <div class="section-header">
-        <h2>Tentang Saya & Pendidikan</h2>
-        <p>Ringkasan profil akademik, pencapaian seminar, dan latar belakang pendidikan.</p>
+        <h2 data-i18n="about_h2">Tentang Saya & Pendidikan</h2>
+        <p data-i18n="about_sub">Ringkasan profil akademik, pencapaian seminar, dan latar belakang pendidikan.</p>
       </div>
 
       <div class="card-box">
-        <p style="font-size: 14px; color: var(--text-muted); line-height: 1.75;">
+        <p data-i18n="about_p" style="font-size: 14px; color: var(--text-muted); line-height: 1.75;">
           Saya adalah mahasiswa Semester 1 Program Studi Manajemen (Kelas Excellent) di MNC University yang berdomisili di Kota Bogor. Website portofolio ini saya bangun sebagai arsip digital terstruktur untuk mendokumentasikan perjalanan akademik, kumpulan tugas perkuliahan, proyek pembuatan konten, serta bukti partisipasi dalam berbagai seminar pengembangan diri.
         </p>
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="num">Sem. 1</div>
-            <div class="label">Manajemen Excellent</div>
+            <div class="num" data-i18n="stat1_num">Sem. 1</div>
+            <div class="label" data-i18n="stat1_lbl">Manajemen Excellent</div>
           </div>
           <div class="stat-card">
-            <div class="num">8 Matkul</div>
-            <div class="label">Aktif Ditempuh</div>
+            <div class="num" data-i18n="stat2_num">8 Matkul</div>
+            <div class="label" data-i18n="stat2_lbl">Aktif Ditempuh</div>
           </div>
           <div class="stat-card">
             <div class="num">10+</div>
-            <div class="label">Sertifikat Seminar</div>
+            <div class="label" data-i18n="stat3_lbl">Sertifikat Seminar</div>
           </div>
           <div class="stat-card">
             <div class="num">Bogor</div>
-            <div class="label">Domisili Saat Ini</div>
+            <div class="label" data-i18n="stat4_lbl">Domisili Saat Ini</div>
           </div>
         </div>
       </div>
 
       <div class="card-box">
-        <h3 style="font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 16px;">🎓 Riwayat Pendidikan</h3>
+        <h3 data-i18n="edu_h3" style="font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 16px;">🎓 Riwayat Pendidikan</h3>
         <div class="timeline-item">
-          <div class="timeline-title">S1 Manajemen (Kelas Excellent)</div>
+          <div class="timeline-title" data-i18n="edu1_title">S1 Manajemen (Kelas Excellent)</div>
           <div class="timeline-sub">MNC University</div>
-          <div class="timeline-date">2026 – Sekarang</div>
+          <div class="timeline-date" data-i18n="edu1_date">2026 – Sekarang</div>
         </div>
         <div class="timeline-item">
           <div class="timeline-title">SMAS Al Ghazaly Kota Bogor</div>
-          <div class="timeline-sub">Jurusan Ilmu Pengetahuan Sosial (IPS)</div>
+          <div class="timeline-sub" data-i18n="edu2_sub">Jurusan Ilmu Pengetahuan Sosial (IPS)</div>
           <div class="timeline-date">2023 – 2025</div>
         </div>
       </div>
@@ -567,51 +520,51 @@
     <!-- 2. MATA KULIAH & TUGAS -->
     <section id="matkul" class="section-panel">
       <div class="section-header">
-        <h2>Mata Kuliah & Tugas Semester 1</h2>
-        <p>Jadwal perkuliahan aktif, dosen pengampu, serta akses langsung ke folder tugas.</p>
+        <h2 data-i18n="matkul_h2">Mata Kuliah & Tugas Semester 1</h2>
+        <p data-i18n="matkul_sub">Jadwal perkuliahan aktif, dosen pengampu, serta akses langsung ke folder tugas.</p>
       </div>
 
       <div class="grid-2">
         <div class="day-card">
-          <div class="day-badge">🗓️ Senin</div>
+          <div class="day-badge" data-i18n="day_mon">🗓️ Senin</div>
           <ul class="matkul-list">
             <li>
-              <div class="matkul-name">Pembuatan Konten</div>
-              <div class="dosen-name">Dosen: Fauzul Kabir Ahmad</div>
+              <div class="matkul-name" data-i18n="mk1">Pembuatan Konten</div>
+              <div class="dosen-name">Fauzul Kabir Ahmad</div>
             </li>
             <li>
-              <div class="matkul-name">Literasi Data dan Teknologi Digital</div>
-              <div class="dosen-name">Dosen: Dr. Budi Hermawan</div>
+              <div class="matkul-name" data-i18n="mk2">Literasi Data dan Teknologi Digital</div>
+              <div class="dosen-name">Dr. Budi Hermawan</div>
             </li>
             <li>
-              <div class="matkul-name">Matematika Ekonomi dan Bisnis</div>
-              <div class="dosen-name">Dosen: Dr. Shelly Morin</div>
+              <div class="matkul-name" data-i18n="mk3">Matematika Ekonomi dan Bisnis</div>
+              <div class="dosen-name">Dr. Shelly Morin</div>
             </li>
             <li>
-              <div class="matkul-name">Pengantar Ekonomi</div>
-              <div class="dosen-name">Dosen: Rani Ramdayani</div>
+              <div class="matkul-name" data-i18n="mk4">Pengantar Ekonomi</div>
+              <div class="dosen-name">Rani Ramdayani</div>
             </li>
           </ul>
         </div>
 
         <div class="day-card">
-          <div class="day-badge">🗓️ Selasa & Jumat</div>
+          <div class="day-badge" data-i18n="day_tuefri">🗓️ Selasa & Jumat</div>
           <ul class="matkul-list">
             <li>
-              <div class="matkul-name">Bisnis Terintegrasi (Selasa)</div>
-              <div class="dosen-name">Dosen: Melyona Zenia Rabbil</div>
+              <div class="matkul-name" data-i18n="mk5">Bisnis Terintegrasi (Selasa)</div>
+              <div class="dosen-name">Melyona Zenia Rabbil</div>
             </li>
             <li>
-              <div class="matkul-name">Komunikasi dan Negosiasi Bisnis (Jumat)</div>
-              <div class="dosen-name">Dosen: Ahmad Arwani</div>
+              <div class="matkul-name" data-i18n="mk6">Komunikasi dan Negosiasi Bisnis (Jumat)</div>
+              <div class="dosen-name">Ahmad Arwani</div>
             </li>
             <li>
-              <div class="matkul-name">Pengantar Manajemen (Jumat)</div>
-              <div class="dosen-name">Dosen: Dr. Suci Sandi Wachyuni</div>
+              <div class="matkul-name" data-i18n="mk7">Pengantar Manajemen (Jumat)</div>
+              <div class="dosen-name">Dr. Suci Sandi Wachyuni</div>
             </li>
             <li>
-              <div class="matkul-name">Pengantar Akuntansi (Jumat)</div>
-              <div class="dosen-name">Dosen: Ahmad Fikri Alamin</div>
+              <div class="matkul-name" data-i18n="mk8">Pengantar Akuntansi (Jumat)</div>
+              <div class="dosen-name">Ahmad Fikri Alamin</div>
             </li>
           </ul>
         </div>
@@ -619,31 +572,30 @@
 
       <div class="card-box" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
-          <div style="font-weight: 700; font-size: 15px; color: var(--text-main);">Arsip Tugas Google Drive (8 Mata Kuliah)</div>
-          <div style="font-size: 13px; color: var(--text-muted);">Seluruh dokumen tugas dikelompokkan rapi berdasarkan nama mata kuliah.</div>
+          <div data-i18n="drive_title" style="font-weight: 700; font-size: 15px; color: var(--text-main);">Arsip Tugas Google Drive (8 Mata Kuliah)</div>
+          <div data-i18n="drive_desc" style="font-size: 13px; color: var(--text-muted);">Seluruh dokumen tugas dikelompokkan rapi berdasarkan nama mata kuliah.</div>
         </div>
-        <!-- TEMPEL LINK FOLDER GOOGLE DRIVE KAMU DI BAWAH INI -->
-        <a href="https://drive.google.com/drive/folders/1JOKrHkP9ZoZYRgOfdNC1MKcVJvHpE07Q" target="_blank" class="btn-primary" style="margin-top: 0;">📂 Buka Folder Google Drive</a>
+        <a href="https://drive.google.com/drive/folders/1JOKrHkP9ZoZYRgOfdNC1MKcVJvHpE07Q" target="_blank" class="btn-primary" data-i18n="drive_btn" style="margin-top: 0;">📂 Buka Folder Google Drive</a>
       </div>
     </section>
 
     <!-- 3. PROJEK & KONTEN -->
     <section id="projek" class="section-panel">
       <div class="section-header">
-        <h2>Projek Bisnis & Pembuatan Konten</h2>
-        <p>Dokumentasi karya praktik perkuliahan, eksplorasi digital, dan studi kasus.</p>
+        <h2 data-i18n="proj_h2">Projek Bisnis & Pembuatan Konten</h2>
+        <p data-i18n="proj_sub">Dokumentasi karya praktik perkuliahan, eksplorasi digital, dan studi kasus.</p>
       </div>
 
       <div class="grid-2">
         <div class="skill-card">
           <span class="skill-icon">🌐</span>
-          <div class="skill-title">Website Portofolio Digital (GitHub Pages)</div>
-          <div class="skill-desc">Membangun dan mengelola website portofolio pribadi menggunakan HTML, CSS, dan GitHub sebagai bagian dari praktik Literasi Data & Teknologi Digital.</div>
+          <div class="skill-title" data-i18n="proj1_title">Website Portofolio Digital (GitHub Pages)</div>
+          <div class="skill-desc" data-i18n="proj1_desc">Membangun dan mengelola website portofolio pribadi menggunakan HTML, CSS, dan GitHub sebagai bagian dari praktik Literasi Data & Teknologi Digital.</div>
         </div>
         <div class="skill-card">
           <span class="skill-icon">🎬</span>
-          <div class="skill-title">Projek Pembuatan Konten Kreatif</div>
-          <div class="skill-desc">Perancangan konsep, penulisan skrip, dan produksi konten visual untuk mata kuliah Pembuatan Konten (dalam tahap pengerjaan).</div>
+          <div class="skill-title" data-i18n="proj2_title">Projek Pembuatan Konten Kreatif</div>
+          <div class="skill-desc" data-i18n="proj2_desc">Perancangan konsep, penulisan skrip, dan produksi konten visual untuk mata kuliah Pembuatan Konten (dalam tahap pengerjaan).</div>
         </div>
       </div>
     </section>
@@ -651,20 +603,20 @@
     <!-- 4. KEGIATAN KAMPUS -->
     <section id="kegiatan" class="section-panel">
       <div class="section-header">
-        <h2>Kegiatan Kampus & Organisasi</h2>
-        <p>Rekam jejak keaktifan akademik, seminar, dan kegiatan kemahasiswaan.</p>
+        <h2 data-i18n="act_h2">Kegiatan Kampus & Organisasi</h2>
+        <p data-i18n="act_sub">Rekam jejak keaktifan akademik, seminar, dan kegiatan kemahasiswaan.</p>
       </div>
 
       <div class="card-box">
         <div class="timeline-item">
-          <div class="timeline-title">Mahasiswa Aktif Manajemen Excellent</div>
-          <div class="timeline-sub">MNC University • Angkatan 2026</div>
-          <div class="timeline-date">Mengikuti perkuliahan reguler kelas unggulan serta diskusi studi kasus bisnis.</div>
+          <div class="timeline-title" data-i18n="act1_title">Mahasiswa Aktif Manajemen Excellent</div>
+          <div class="timeline-sub" data-i18n="act1_sub">MNC University • Angkatan 2026</div>
+          <div class="timeline-date" data-i18n="act1_desc">Mengikuti perkuliahan reguler kelas unggulan serta diskusi studi kasus bisnis.</div>
         </div>
         <div class="timeline-item">
-          <div class="timeline-title">Peserta Aktif Seminar & Webinar Pengembangan Diri</div>
-          <div class="timeline-sub">10+ Sertifikat Kepesertaan</div>
-          <div class="timeline-date">Mengikuti berbagai seminar nasional seputar manajemen, kewirausahaan, dan literasi digital.</div>
+          <div class="timeline-title" data-i18n="act2_title">Peserta Aktif Seminar & Webinar Pengembangan Diri</div>
+          <div class="timeline-sub" data-i18n="act2_sub">10+ Sertifikat Kepesertaan</div>
+          <div class="timeline-date" data-i18n="act2_desc">Mengikuti berbagai seminar nasional seputar manajemen, kewirausahaan, dan literasi digital.</div>
         </div>
       </div>
     </section>
@@ -672,30 +624,30 @@
     <!-- 5. KEAHLIAN -->
     <section id="keahlian" class="section-panel">
       <div class="section-header">
-        <h2>Keahlian & Tools</h2>
-        <p>Kemampuan teknis dan nonteknis yang terus diasah selama studi Manajemen.</p>
+        <h2 data-i18n="skill_h2">Keahlian & Tools</h2>
+        <p data-i18n="skill_sub">Kemampuan teknis dan nonteknis yang terus diasah selama studi Manajemen.</p>
       </div>
 
       <div class="grid-2">
         <div class="skill-card">
           <span class="skill-icon">📊</span>
-          <div class="skill-title">Microsoft Excel & Pengolahan Data</div>
-          <div class="skill-desc">Penggunaan rumus dasar, penyusunan tabel laporan, dan perhitungan untuk Matematika Ekonomi serta Pengantar Akuntansi.</div>
+          <div class="skill-title" data-i18n="sk1_title">Microsoft Excel & Pengolahan Data</div>
+          <div class="skill-desc" data-i18n="sk1_desc">Penggunaan rumus dasar, penyusunan tabel laporan, dan perhitungan untuk Matematika Ekonomi serta Pengantar Akuntansi.</div>
         </div>
         <div class="skill-card">
           <span class="skill-icon">📝</span>
           <div class="skill-title">Microsoft Word & PowerPoint</div>
-          <div class="skill-desc">Penyusunan makalah akademik yang terstruktur serta pembuatan salindia presentasi bisnis yang bersih dan komunikatif.</div>
+          <div class="skill-desc" data-i18n="sk2_desc">Penyusunan makalah akademik yang terstruktur serta pembuatan salindia presentasi bisnis yang bersih dan komunikatif.</div>
         </div>
         <div class="skill-card">
           <span class="skill-icon">🎨</span>
-          <div class="skill-title">Canva & CapCut (Konten Digital)</div>
-          <div class="skill-desc">Desain grafis sederhana, infografis materi kuliah, serta penyuntingan video pendek untuk kebutuhan pembuatan konten.</div>
+          <div class="skill-title" data-i18n="sk3_title">Canva & CapCut (Konten Digital)</div>
+          <div class="skill-desc" data-i18n="sk3_desc">Desain grafis sederhana, infografis materi kuliah, serta penyuntingan video pendek untuk kebutuhan pembuatan konten.</div>
         </div>
         <div class="skill-card">
           <span class="skill-icon">🗣️</span>
-          <div class="skill-title">Komunikasi Bisnis & Manajemen Waktu</div>
-          <div class="skill-desc">Penyampaian ide dalam diskusi kelas, kerja sama tim, dan kedisiplinan dalam menyelesaikan tugas tepat waktu.</div>
+          <div class="skill-title" data-i18n="sk4_title">Komunikasi Bisnis & Manajemen Waktu</div>
+          <div class="skill-desc" data-i18n="sk4_desc">Penyampaian ide dalam diskusi kelas, kerja sama tim, dan kedisiplinan dalam menyelesaikan tugas tepat waktu.</div>
         </div>
       </div>
     </section>
@@ -703,14 +655,14 @@
     <!-- 6. GALERI -->
     <section id="galeri" class="section-panel">
       <div class="section-header">
-        <h2>Galeri & Dokumentasi</h2>
-        <p>Arsip visual kegiatan perkuliahan dan acara kampus.</p>
+        <h2 data-i18n="gal_h2">Galeri & Dokumentasi</h2>
+        <p data-i18n="gal_sub">Arsip visual kegiatan perkuliahan dan acara kampus.</p>
       </div>
 
       <div class="card-box" style="text-align: center; padding: 40px 20px;">
         <div style="font-size: 32px; margin-bottom: 10px;">📸</div>
-        <div style="font-weight: 700; font-size: 15px; color: var(--text-main);">Dokumentasi Kegiatan Akan Segera Diunggah</div>
-        <p style="font-size: 13px; color: var(--text-muted); max-width: 420px; margin: 6px auto 0;">
+        <div data-i18n="gal_empty_title" style="font-weight: 700; font-size: 15px; color: var(--text-main);">Dokumentasi Kegiatan Akan Segera Diunggah</div>
+        <p data-i18n="gal_empty_desc" style="font-size: 13px; color: var(--text-muted); max-width: 420px; margin: 6px auto 0;">
           Ruang ini disiapkan untuk menampilkan foto-foto kegiatan perkuliahan, presentasi kelompok, dan kepanitiaan kampus selama Semester 1.
         </p>
       </div>
@@ -719,32 +671,30 @@
     <!-- 7. SERTIFIKAT -->
     <section id="sertifikat" class="section-panel">
       <div class="section-header">
-        <h2>Sertifikat & Pelatihan</h2>
-        <p>Bukti partisipasi resmi dalam seminar dan kegiatan pengembangan kompetensi.</p>
+        <h2 data-i18n="cert_h2">Sertifikat & Pelatihan</h2>
+        <p data-i18n="cert_sub">Bukti partisipasi resmi dalam seminar dan kegiatan pengembangan kompetensi.</p>
       </div>
 
       <div class="cert-grid">
-        <!-- SERTIFIKAT 1 (SUDAH SESUAI NAMA FILE YANG KAMU UNGGAH) -->
         <div class="cert-card">
           <a href="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" target="_blank">
             <img src="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" alt="Sertifikat Seminar 1" class="cert-thumb">
           </a>
           <div class="cert-body">
             <div>
-              <div class="cert-title">Sertifikat Seminar 1</div>
-              <div class="cert-meta">Peserta Seminar • 2026</div>
+              <div class="cert-title" data-i18n="cert1_title">Sertifikat Seminar 1</div>
+              <div class="cert-meta" data-i18n="cert1_meta">Peserta Seminar • 2026</div>
             </div>
-            <a href="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" target="_blank" class="cert-link">Lihat Ukuran Penuh ↗</a>
+            <a href="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" target="_blank" class="cert-link" data-i18n="cert_view">Lihat Ukuran Penuh ↗</a>
           </div>
         </div>
 
-        <!-- KARTU INFO 10 SERTIFIKAT -->
         <div class="cert-card" style="background: var(--blue-soft); border-color: #bfdbfe;">
           <div class="cert-body" style="justify-content: center; text-align: center; padding: 24px;">
             <div>
               <div style="font-size: 28px; margin-bottom: 8px;">📜</div>
-              <div class="cert-title" style="color: var(--primary);">Koleksi 10 Sertifikat Seminar</div>
-              <div class="cert-meta" style="margin-top: 6px;">Sertifikat lainnya sedang dalam tahap pengunggahan dan pengarsipan digital.</div>
+              <div class="cert-title" data-i18n="cert_more_title" style="color: var(--primary);">Koleksi 10 Sertifikat Seminar</div>
+              <div class="cert-meta" data-i18n="cert_more_desc" style="margin-top: 6px;">Sertifikat lainnya sedang dalam tahap pengunggahan dan pengarsipan digital.</div>
             </div>
           </div>
         </div>
@@ -755,18 +705,18 @@
     <section id="cv" class="section-panel">
       <div class="section-header">
         <h2>Curriculum Vitae (CV)</h2>
-        <p>Ringkasan profil profesional dan akses dokumen CV resmi.</p>
+        <p data-i18n="cv_sub">Ringkasan profil profesional dan akses dokumen CV resmi.</p>
       </div>
 
       <div class="card-box">
         <div style="display: flex; align-items: flex-start; gap: 14px;">
           <div style="font-size: 26px;">🔒</div>
           <div>
-            <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Dokumen CV dengan Perlindungan Privasi</h3>
-            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.7;">
+            <h3 data-i18n="cv_title" style="font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Dokumen CV dengan Perlindungan Privasi</h3>
+            <p data-i18n="cv_desc" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.7;">
               Untuk menjaga keamanan data pribadi (seperti nomor telepon dan alamat lengkap), dokumen Curriculum Vitae lengkap disimpan pada Google Drive dengan pengaturan akses terbatas. Dosen atau pihak berkepentingan dapat mengajukan permintaan akses melalui tombol di bawah ini.
             </p>
-            <a href="TEMPEL_LINK_GOOGLE_DRIVE_CV_TERKUNCI_DI_SINI" target="_blank" class="btn-primary">Minta Akses CV Lengkap ↗</a>
+            <a href="TEMPEL_LINK_GOOGLE_DRIVE_CV_TERKUNCI_DI_SINI" target="_blank" class="btn-primary" data-i18n="cv_btn">Minta Akses CV Lengkap ↗</a>
           </div>
         </div>
       </div>
@@ -775,21 +725,21 @@
     <!-- 9. KONTAK -->
     <section id="kontak" class="section-panel">
       <div class="section-header">
-        <h2>Mari Terhubung</h2>
-        <p>Silakan hubungi saya untuk keperluan akademik, diskusi tugas, maupun kolaborasi.</p>
+        <h2 data-i18n="contact_h2">Mari Terhubung</h2>
+        <p data-i18n="contact_sub">Silakan hubungi saya untuk keperluan akademik, diskusi tugas, maupun kolaborasi.</p>
       </div>
 
       <div class="card-box">
         <div class="grid-2">
           <div>
-            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Email Akademik & Pribadi</div>
+            <div data-i18n="email_lbl" style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Email Akademik & Pribadi</div>
             <div style="font-size: 15px; font-weight: 700; color: var(--text-main); margin: 4px 0 12px;">triyuliyanii2310@gmail.com</div>
-            <a href="mailto:triyuliyanii2310@gmail.com" class="btn-primary" style="margin-top: 0;">✉️ Kirim Email Langsung</a>
+            <a href="mailto:triyuliyanii2310@gmail.com" class="btn-primary" data-i18n="email_btn" style="margin-top: 0;">✉️ Kirim Email Langsung</a>
           </div>
           <div>
-            <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Repositori GitHub</div>
+            <div data-i18n="gh_lbl" style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Repositori GitHub</div>
             <div style="font-size: 15px; font-weight: 700; color: var(--text-main); margin: 4px 0 12px;">@triyuliyani-jn</div>
-            <a href="https://github.com" target="_blank" class="btn-outline">💻 Kunjungi Profil GitHub ↗</a>
+            <a href="https://github.com" target="_blank" class="btn-outline" data-i18n="gh_btn">💻 Kunjungi Profil GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -797,11 +747,189 @@
 
   </main>
 
-  <footer>
+  <footer data-i18n="footer_text">
     © 2026 Tri Yuliyani • Mahasiswa Manajemen Excellent, MNC University
   </footer>
 
   <script>
+    // KAMUS TERJEMAHAN ID & EN
+    const kamus = {
+      id: {
+        nav_about: "Tentang Saya",
+        nav_courses: "Mata Kuliah & Tugas",
+        nav_projects: "Projek & Konten",
+        nav_activities: "Kegiatan Kampus",
+        nav_skills: "Keahlian",
+        nav_gallery: "Galeri",
+        nav_certs: "Sertifikat",
+        nav_cv: "Curriculum Vitae",
+        nav_contact: "Kontak",
+        hero_tag: "Portofolio Akademik & Profesional",
+        hero_title: "Halo, saya Tri Yuliyani.",
+        hero_desc: "Mahasiswa Program Studi Manajemen (Kelas Excellent) di MNC University. Berfokus pada pengembangan wawasan bisnis, literasi digital, komunikasi efektif, serta dokumentasi karya akademik selama perkuliahan.",
+        about_h2: "Tentang Saya & Pendidikan",
+        about_sub: "Ringkasan profil akademik, pencapaian seminar, dan latar belakang pendidikan.",
+        about_p: "Saya adalah mahasiswa Semester 1 Program Studi Manajemen (Kelas Excellent) di MNC University yang berdomisili di Kota Bogor. Website portofolio ini saya bangun sebagai arsip digital terstruktur untuk mendokumentasikan perjalanan akademik, kumpulan tugas perkuliahan, proyek pembuatan konten, serta bukti partisipasi dalam berbagai seminar pengembangan diri.",
+        stat1_num: "Sem. 1",
+        stat1_lbl: "Manajemen Excellent",
+        stat2_num: "8 Matkul",
+        stat2_lbl: "Aktif Ditempuh",
+        stat3_lbl: "Sertifikat Seminar",
+        stat4_lbl: "Domisili Saat Ini",
+        edu_h3: "🎓 Riwayat Pendidikan",
+        edu1_title: "S1 Manajemen (Kelas Excellent)",
+        edu1_date: "2026 – Sekarang",
+        edu2_sub: "Jurusan Ilmu Pengetahuan Sosial (IPS)",
+        matkul_h2: "Mata Kuliah & Tugas Semester 1",
+        matkul_sub: "Jadwal perkuliahan aktif, dosen pengampu, serta akses langsung ke folder tugas.",
+        day_mon: "🗓️ Senin",
+        day_tuefri: "🗓️ Selasa & Jumat",
+        mk1: "Pembuatan Konten",
+        mk2: "Literasi Data dan Teknologi Digital",
+        mk3: "Matematika Ekonomi dan Bisnis",
+        mk4: "Pengantar Ekonomi",
+        mk5: "Bisnis Terintegrasi (Selasa)",
+        mk6: "Komunikasi dan Negosiasi Bisnis (Jumat)",
+        mk7: "Pengantar Manajemen (Jumat)",
+        mk8: "Pengantar Akuntansi (Jumat)",
+        drive_title: "Arsip Tugas Google Drive (8 Mata Kuliah)",
+        drive_desc: "Seluruh dokumen tugas dikelompokkan rapi berdasarkan nama mata kuliah.",
+        drive_btn: "📂 Buka Folder Google Drive",
+        proj_h2: "Projek Bisnis & Pembuatan Konten",
+        proj_sub: "Dokumentasi karya praktik perkuliahan, eksplorasi digital, dan studi kasus.",
+        proj1_title: "Website Portofolio Digital (GitHub Pages)",
+        proj1_desc: "Membangun dan mengelola website portofolio pribadi menggunakan HTML, CSS, dan GitHub sebagai bagian dari praktik Literasi Data & Teknologi Digital.",
+        proj2_title: "Projek Pembuatan Konten Kreatif",
+        proj2_desc: "Perancangan konsep, penulisan skrip, dan produksi konten visual untuk mata kuliah Pembuatan Konten (dalam tahap pengerjaan).",
+        act_h2: "Kegiatan Kampus & Organisasi",
+        act_sub: "Rekam jejak keaktifan akademik, seminar, dan kegiatan kemahasiswaan.",
+        act1_title: "Mahasiswa Aktif Manajemen Excellent",
+        act1_sub: "MNC University • Angkatan 2026",
+        act1_desc: "Mengikuti perkuliahan reguler kelas unggulan serta diskusi studi kasus bisnis.",
+        act2_title: "Peserta Aktif Seminar & Webinar Pengembangan Diri",
+        act2_sub: "10+ Sertifikat Kepesertaan",
+        act2_desc: "Mengikuti berbagai seminar nasional seputar manajemen, kewirausahaan, dan literasi digital.",
+        skill_h2: "Keahlian & Tools",
+        skill_sub: "Kemampuan teknis dan nonteknis yang terus diasah selama studi Manajemen.",
+        sk1_title: "Microsoft Excel & Pengolahan Data",
+        sk1_desc: "Penggunaan rumus dasar, penyusunan tabel laporan, dan perhitungan untuk Matematika Ekonomi serta Pengantar Akuntansi.",
+        sk2_desc: "Penyusunan makalah akademik yang terstruktur serta pembuatan salindia presentasi bisnis yang bersih dan komunikatif.",
+        sk3_title: "Canva & CapCut (Konten Digital)",
+        sk3_desc: "Desain grafis sederhana, infografis materi kuliah, serta penyuntingan video pendek untuk kebutuhan pembuatan konten.",
+        sk4_title: "Komunikasi Bisnis & Manajemen Waktu",
+        sk4_desc: "Penyampaian ide dalam diskusi kelas, kerja sama tim, dan kedisiplinan dalam menyelesaikan tugas tepat waktu.",
+        gal_h2: "Galeri & Dokumentasi",
+        gal_sub: "Arsip visual kegiatan perkuliahan dan acara kampus.",
+        gal_empty_title: "Dokumentasi Kegiatan Akan Segera Diunggah",
+        gal_empty_desc: "Ruang ini disiapkan untuk menampilkan foto-foto kegiatan perkuliahan, presentasi kelompok, dan kepanitiaan kampus selama Semester 1.",
+        cert_h2: "Sertifikat & Pelatihan",
+        cert_sub: "Bukti partisipasi resmi dalam seminar dan kegiatan pengembangan kompetensi.",
+        cert1_title: "Sertifikat Seminar 1",
+        cert1_meta: "Peserta Seminar • 2026",
+        cert_view: "Lihat Ukuran Penuh ↗",
+        cert_more_title: "Koleksi 10 Sertifikat Seminar",
+        cert_more_desc: "Sertifikat lainnya sedang dalam tahap pengunggahan dan pengarsipan digital.",
+        cv_sub: "Ringkasan profil profesional dan akses dokumen CV resmi.",
+        cv_title: "Dokumen CV dengan Perlindungan Privasi",
+        cv_desc: "Untuk menjaga keamanan data pribadi (seperti nomor telepon dan alamat lengkap), dokumen Curriculum Vitae lengkap disimpan pada Google Drive dengan pengaturan akses terbatas. Dosen atau pihak berkepentingan dapat mengajukan permintaan akses melalui tombol di bawah ini.",
+        cv_btn: "Minta Akses CV Lengkap ↗",
+        contact_h2: "Mari Terhubung",
+        contact_sub: "Silakan hubungi saya untuk keperluan akademik, diskusi tugas, maupun kolaborasi.",
+        email_lbl: "Email Akademik & Pribadi",
+        email_btn: "✉️ Kirim Email Langsung",
+        gh_lbl: "Repositori GitHub",
+        gh_btn: "💻 Kunjungi Profil GitHub ↗",
+        footer_text: "© 2026 Tri Yuliyani • Mahasiswa Manajemen Excellent, MNC University"
+      },
+      en: {
+        nav_about: "About Me",
+        nav_courses: "Courses & Tasks",
+        nav_projects: "Projects & Content",
+        nav_activities: "Campus Activities",
+        nav_skills: "Skills",
+        nav_gallery: "Gallery",
+        nav_certs: "Certificates",
+        nav_cv: "Curriculum Vitae",
+        nav_contact: "Contact",
+        hero_tag: "Academic & Professional Portfolio",
+        hero_title: "Hi, I'm Tri Yuliyani.",
+        hero_desc: "First-semester Management student (Excellent Class) at MNC University. Focused on developing business acumen, digital literacy, effective communication, and structured academic documentation.",
+        about_h2: "About Me & Education",
+        about_sub: "Summary of academic profile, seminar achievements, and educational background.",
+        about_p: "I am a 1st-semester Management student (Excellent Class) at MNC University based in Bogor. I built this portfolio website as a structured digital archive to document my academic journey, coursework assignments, content creation projects, and participation in personal development seminars.",
+        stat1_num: "1st Sem",
+        stat1_lbl: "Excellent Management",
+        stat2_num: "8 Courses",
+        stat2_lbl: "Currently Enrolled",
+        stat3_lbl: "Seminar Certificates",
+        stat4_lbl: "Current Location",
+        edu_h3: "🎓 Educational Background",
+        edu1_title: "Bachelor of Management (Excellent Class)",
+        edu1_date: "2026 – Present",
+        edu2_sub: "Social Sciences Major (IPS)",
+        matkul_h2: "1st Semester Courses & Assignments",
+        matkul_sub: "Active class schedule, lecturers, and direct access to the assignment repository.",
+        day_mon: "🗓️ Monday",
+        day_tuefri: "🗓️ Tuesday & Friday",
+        mk1: "Content Creation",
+        mk2: "Data Literacy and Digital Technology",
+        mk3: "Mathematics for Economics and Business",
+        mk4: "Introduction to Economics",
+        mk5: "Integrated Business (Tuesday)",
+        mk6: "Business Communication and Negotiation (Friday)",
+        mk7: "Introduction to Management (Friday)",
+        mk8: "Introduction to Accounting (Friday)",
+        drive_title: "Google Drive Assignment Archive (8 Courses)",
+        drive_desc: "All coursework files are neatly organized by course name.",
+        drive_btn: "📂 Open Google Drive Folder",
+        proj_h2: "Business Projects & Content Creation",
+        proj_sub: "Documentation of practical coursework, digital exploration, and case studies.",
+        proj1_title: "Digital Portfolio Website (GitHub Pages)",
+        proj1_desc: "Building and managing a personal portfolio website using HTML, CSS, and GitHub as part of Data Literacy & Digital Technology practice.",
+        proj2_title: "Creative Content Creation Project",
+        proj2_desc: "Concept planning, scriptwriting, and visual content production for the Content Creation course (in progress).",
+        act_h2: "Campus Activities & Organizations",
+        act_sub: "Track record of academic participation, seminars, and student activities.",
+        act1_title: "Active Student – Excellent Management",
+        act1_sub: "MNC University • Class of 2026",
+        act1_desc: "Actively participating in honors management classes and business case study discussions.",
+        act2_title: "Active Participant in Seminars & Webinars",
+        act2_sub: "10+ Certificates of Participation",
+        act2_desc: "Attending national seminars covering management, entrepreneurship, and digital literacy.",
+        skill_h2: "Skills & Tools",
+        skill_sub: "Technical and interpersonal skills continuously developed during Management studies.",
+        sk1_title: "Microsoft Excel & Data Processing",
+        sk1_desc: "Basic formulas, structured tables, and calculations for Business Mathematics and Introduction to Accounting.",
+        sk2_desc: "Structuring academic papers and designing clean, communicative business presentation slides.",
+        sk3_title: "Canva & CapCut (Digital Content)",
+        sk3_desc: "Graphic design, course infographics, and short-form video editing for content creation projects.",
+        sk4_title: "Business Communication & Time Management",
+        sk4_desc: "Presenting ideas in class discussions, teamwork, and discipline in meeting assignment deadlines.",
+        gal_h2: "Gallery & Documentation",
+        gal_sub: "Visual archive of lectures and campus events.",
+        gal_empty_title: "Activity Documentation Coming Soon",
+        gal_empty_desc: "This space is prepared to showcase photos of lectures, group presentations, and campus committees during Semester 1.",
+        cert_h2: "Certificates & Training",
+        cert_sub: "Official proof of participation in seminars and competency development programs.",
+        cert1_title: "Seminar Certificate 1",
+        cert1_meta: "Seminar Participant • 2026",
+        cert_view: "View Full Size ↗",
+        cert_more_title: "Collection of 10 Seminar Certificates",
+        cert_more_desc: "Additional certificates are currently being uploaded and digitally archived.",
+        cv_sub: "Summary of professional profile and official CV document access.",
+        cv_title: "Privacy-Protected CV Document",
+        cv_desc: "To protect personal data (such as phone number and full address), the complete Curriculum Vitae is stored on Google Drive with restricted access. Lecturers or authorized parties may request access via the button below.",
+        cv_btn: "Request Full CV Access ↗",
+        contact_h2: "Let's Connect",
+        contact_sub: "Feel free to reach out for academic inquiries, coursework discussions, or collaboration.",
+        email_lbl: "Academic & Personal Email",
+        email_btn: "✉️ Send Direct Email",
+        gh_lbl: "GitHub Repository",
+        gh_btn: "💻 Visit GitHub Profile ↗",
+        footer_text: "© 2026 Tri Yuliyani • Excellent Management Student, MNC University"
+      }
+    };
+
     function bukaMenu(namaMenu, tombolAktif) {
       const semuaPanel = document.querySelectorAll('.section-panel');
       semuaPanel.forEach(panel => panel.classList.remove('active'));
@@ -811,6 +939,20 @@
 
       document.getElementById(namaMenu).classList.add('active');
       tombolAktif.classList.add('active');
+    }
+
+    function ubahBahasa(lang) {
+      // Ubah status aktif tombol bahasa
+      document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      // Ganti semua teks sesuai atribut data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (kamus[lang][key]) {
+          el.textContent = kamus[lang][key];
+        }
+      });
     }
   </script>
 
