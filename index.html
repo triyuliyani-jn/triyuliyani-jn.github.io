@@ -28,7 +28,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* TOP NAVBAR */
     .navbar-wrap {
       position: sticky;
       top: 0;
@@ -79,7 +78,6 @@
       border: 1px solid #bfdbfe;
     }
 
-    /* TOMBOL GANTI BAHASA */
     .lang-switch {
       display: inline-flex;
       background: #f1f5f9;
@@ -137,7 +135,6 @@
       box-shadow: 0 4px 12px rgba(15, 76, 129, 0.2);
     }
 
-    /* HERO SECTION */
     .hero {
       background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
       border-bottom: 1px solid var(--border);
@@ -195,7 +192,6 @@
       max-width: 620px;
     }
 
-    /* MAIN CONTAINER */
     .main-container {
       max-width: 960px;
       margin: 28px auto 60px;
@@ -229,7 +225,6 @@
       margin-top: 2px;
     }
 
-    /* CARDS & GRIDS */
     .card-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -267,7 +262,6 @@
       margin-top: 4px;
     }
 
-    /* TIMELINE */
     .timeline-item {
       position: relative;
       padding-left: 20px;
@@ -292,7 +286,6 @@
     .timeline-sub { font-size: 13px; color: var(--primary-light); font-weight: 600; }
     .timeline-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    /* GRID 2 KOLOM */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -330,7 +323,6 @@
     .matkul-name { font-weight: 700; font-size: 13.5px; color: var(--text-main); }
     .dosen-name { font-size: 12px; color: var(--text-muted); }
 
-    /* SKILL CARDS */
     .skill-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -344,7 +336,6 @@
     .skill-title { font-weight: 700; font-size: 14.5px; color: var(--primary); margin-bottom: 4px; }
     .skill-desc { font-size: 12.5px; color: var(--text-muted); }
 
-    /* BUTTONS */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -379,10 +370,9 @@
 
     .btn-outline:hover { background: var(--blue-soft); }
 
-    /* SERTIFIKAT GRID */
     .cert-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
 
@@ -397,7 +387,7 @@
 
     .cert-thumb {
       width: 100%;
-      height: 160px;
+      height: 155px;
       object-fit: cover;
       background: var(--blue-soft);
       border-bottom: 1px solid var(--border);
@@ -427,14 +417,12 @@
 </head>
 <body>
 
-  <!-- NAVBAR STICKY -->
   <div class="navbar-wrap">
     <div class="nav-container">
       <div class="brand-row">
         <div class="brand-logo">TRI<span>.YULIYANI</span></div>
         <div class="header-actions">
           <div class="status-pill">MNC University • Sem. 1</div>
-          <!-- TOMBOL PILIH BAHASA -->
           <div class="lang-switch">
             <button class="lang-btn active" id="btn-id" onclick="ubahBahasa('id')">🇮🇩 ID</button>
             <button class="lang-btn" id="btn-en" onclick="ubahBahasa('en')">🇬🇧 EN</button>
@@ -455,7 +443,6 @@
     </div>
   </div>
 
-  <!-- HERO HEADER -->
   <header class="hero">
     <div class="hero-inner">
       <div class="avatar-box">TY</div>
@@ -467,7 +454,6 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
   <main class="main-container">
 
     <!-- 1. TENTANG SAYA -->
@@ -492,7 +478,7 @@
             <div class="label" data-i18n="stat2_lbl">Aktif Ditempuh</div>
           </div>
           <div class="stat-card">
-            <div class="num">10+</div>
+            <div class="num">9</div>
             <div class="label" data-i18n="stat3_lbl">Sertifikat Seminar</div>
           </div>
           <div class="stat-card">
@@ -615,7 +601,7 @@
         </div>
         <div class="timeline-item">
           <div class="timeline-title" data-i18n="act2_title">Peserta Aktif Seminar & Webinar Pengembangan Diri</div>
-          <div class="timeline-sub" data-i18n="act2_sub">10+ Sertifikat Kepesertaan</div>
+          <div class="timeline-sub" data-i18n="act2_sub">9 Sertifikat Kepesertaan</div>
           <div class="timeline-date" data-i18n="act2_desc">Mengikuti berbagai seminar nasional seputar manajemen, kewirausahaan, dan literasi digital.</div>
         </div>
       </div>
@@ -668,37 +654,14 @@
       </div>
     </section>
 
-    <!-- 7. SERTIFIKAT -->
+    <!-- 7. SERTIFIKAT (9 FILE ASLI KAMU) -->
     <section id="sertifikat" class="section-panel">
       <div class="section-header">
         <h2 data-i18n="cert_h2">Sertifikat & Pelatihan</h2>
         <p data-i18n="cert_sub">Bukti partisipasi resmi dalam seminar dan kegiatan pengembangan kompetensi.</p>
       </div>
 
-      <div class="cert-grid">
-        <div class="cert-card">
-          <a href="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" target="_blank">
-            <img src="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" alt="Sertifikat Seminar 1" class="cert-thumb">
-          </a>
-          <div class="cert-body">
-            <div>
-              <div class="cert-title" data-i18n="cert1_title">Sertifikat Seminar 1</div>
-              <div class="cert-meta" data-i18n="cert1_meta">Peserta Seminar • 2026</div>
-            </div>
-            <a href="WhatsApp Image 2026-12-20 at 19.20.18.jpeg" target="_blank" class="cert-link" data-i18n="cert_view">Lihat Ukuran Penuh ↗</a>
-          </div>
-        </div>
-
-        <div class="cert-card" style="background: var(--blue-soft); border-color: #bfdbfe;">
-          <div class="cert-body" style="justify-content: center; text-align: center; padding: 24px;">
-            <div>
-              <div style="font-size: 28px; margin-bottom: 8px;">📜</div>
-              <div class="cert-title" data-i18n="cert_more_title" style="color: var(--primary);">Koleksi 10 Sertifikat Seminar</div>
-              <div class="cert-meta" data-i18n="cert_more_desc" style="margin-top: 6px;">Sertifikat lainnya sedang dalam tahap pengunggahan dan pengarsipan digital.</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="cert-grid" id="wadah-sertifikat"></div>
     </section>
 
     <!-- 8. CURRICULUM VITAE (CV) -->
@@ -752,7 +715,37 @@
   </footer>
 
   <script>
-    // KAMUS TERJEMAHAN ID & EN
+    const daftarSertifikat = [
+      { file: "SERTIFIKAT SEMINAR 01.jpg", judul: "Sertifikat Seminar 01", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT SEMINAR 02.jpg", judul: "Sertifikat Seminar 02", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT SEMINAR 03.jpg", judul: "Sertifikat Seminar 03", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT SEMINAR 04.jpg", judul: "Sertifikat Seminar 04", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT SEMINAR 05.jpg", judul: "Sertifikat Seminar 05", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT SEMINAR 06.jpg", judul: "Sertifikat Seminar 06", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT SEMINAR 07.jpg", judul: "Sertifikat Seminar 07", ket: "Peserta Seminar • 2026" },
+      { file: "SERTIFIKAT CAMP.TAKEOVER.jpg", judul: "Sertifikat Camp Takeover", ket: "Peserta Kegiatan • 2026" },
+      { file: "SERTIFIKAT JEC.jpg", judul: "Sertifikat JEC", ket: "Peserta Kegiatan • 2026" }
+    ];
+
+    const wadahSertifikat = document.getElementById('wadah-sertifikat');
+    daftarSertifikat.forEach(item => {
+      const kartu = document.createElement('div');
+      kartu.className = 'cert-card';
+      kartu.innerHTML = `
+        <a href="${item.file}" target="_blank">
+          <img src="${item.file}" alt="${item.judul}" class="cert-thumb" onerror="this.closest('.cert-card').style.display='none'">
+        </a>
+        <div class="cert-body">
+          <div>
+            <div class="cert-title">${item.judul}</div>
+            <div class="cert-meta">${item.ket}</div>
+          </div>
+          <a href="${item.file}" target="_blank" class="cert-link">Lihat Ukuran Penuh ↗</a>
+        </div>
+      `;
+      wadahSertifikat.appendChild(kartu);
+    });
+
     const kamus = {
       id: {
         nav_about: "Tentang Saya",
@@ -807,7 +800,7 @@
         act1_sub: "MNC University • Angkatan 2026",
         act1_desc: "Mengikuti perkuliahan reguler kelas unggulan serta diskusi studi kasus bisnis.",
         act2_title: "Peserta Aktif Seminar & Webinar Pengembangan Diri",
-        act2_sub: "10+ Sertifikat Kepesertaan",
+        act2_sub: "9 Sertifikat Kepesertaan",
         act2_desc: "Mengikuti berbagai seminar nasional seputar manajemen, kewirausahaan, dan literasi digital.",
         skill_h2: "Keahlian & Tools",
         skill_sub: "Kemampuan teknis dan nonteknis yang terus diasah selama studi Manajemen.",
@@ -824,11 +817,6 @@
         gal_empty_desc: "Ruang ini disiapkan untuk menampilkan foto-foto kegiatan perkuliahan, presentasi kelompok, dan kepanitiaan kampus selama Semester 1.",
         cert_h2: "Sertifikat & Pelatihan",
         cert_sub: "Bukti partisipasi resmi dalam seminar dan kegiatan pengembangan kompetensi.",
-        cert1_title: "Sertifikat Seminar 1",
-        cert1_meta: "Peserta Seminar • 2026",
-        cert_view: "Lihat Ukuran Penuh ↗",
-        cert_more_title: "Koleksi 10 Sertifikat Seminar",
-        cert_more_desc: "Sertifikat lainnya sedang dalam tahap pengunggahan dan pengarsipan digital.",
         cv_sub: "Ringkasan profil profesional dan akses dokumen CV resmi.",
         cv_title: "Dokumen CV dengan Perlindungan Privasi",
         cv_desc: "Untuk menjaga keamanan data pribadi (seperti nomor telepon dan alamat lengkap), dokumen Curriculum Vitae lengkap disimpan pada Google Drive dengan pengaturan akses terbatas. Dosen atau pihak berkepentingan dapat mengajukan permintaan akses melalui tombol di bawah ini.",
@@ -894,7 +882,7 @@
         act1_sub: "MNC University • Class of 2026",
         act1_desc: "Actively participating in honors management classes and business case study discussions.",
         act2_title: "Active Participant in Seminars & Webinars",
-        act2_sub: "10+ Certificates of Participation",
+        act2_sub: "9 Certificates of Participation",
         act2_desc: "Attending national seminars covering management, entrepreneurship, and digital literacy.",
         skill_h2: "Skills & Tools",
         skill_sub: "Technical and interpersonal skills continuously developed during Management studies.",
@@ -911,11 +899,6 @@
         gal_empty_desc: "This space is prepared to showcase photos of lectures, group presentations, and campus committees during Semester 1.",
         cert_h2: "Certificates & Training",
         cert_sub: "Official proof of participation in seminars and competency development programs.",
-        cert1_title: "Seminar Certificate 1",
-        cert1_meta: "Seminar Participant • 2026",
-        cert_view: "View Full Size ↗",
-        cert_more_title: "Collection of 10 Seminar Certificates",
-        cert_more_desc: "Additional certificates are currently being uploaded and digitally archived.",
         cv_sub: "Summary of professional profile and official CV document access.",
         cv_title: "Privacy-Protected CV Document",
         cv_desc: "To protect personal data (such as phone number and full address), the complete Curriculum Vitae is stored on Google Drive with restricted access. Lecturers or authorized parties may request access via the button below.",
@@ -942,11 +925,9 @@
     }
 
     function ubahBahasa(lang) {
-      // Ubah status aktif tombol bahasa
       document.getElementById('btn-id').classList.toggle('active', lang === 'id');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
 
-      // Ganti semua teks sesuai atribut data-i18n
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (kamus[lang][key]) {
